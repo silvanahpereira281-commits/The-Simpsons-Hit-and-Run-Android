@@ -9,8 +9,8 @@
 
 tCamera::tCamera()
 {
-    bool widescreen = p3d::display ? p3d::display->IsWidescreen() : false;
-    float aspect = widescreen ? ((float)p3d::display->GetWidth() / (float)p3d::display->GetHeight()) : (4.0f / 3.0f);
+    bool widescreen = p3d::display ? p3d::display->IsWidescreen() : true;
+    float aspect = widescreen ? ((float)p3d::display->GetWidth(16.0f) / (float)p3d::display->GetHeight(9.0f)) : (4.0f / 3.0f);
     SetFOV(rmt::DegToRadian(90.0f), aspect);
 
     nearPlane = 1.0f;
